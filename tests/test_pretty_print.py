@@ -71,3 +71,18 @@ test_a.py::test_pprinter_usage PASSED
 
 def fix_floats_in_relative_time(txt: str) -> str:
     return _FLOAT_PATTERN.sub("0.1", txt)
+
+
+def test_indent_uses_parent_icon_by_default(pytester: pytest.Pytester) -> None:
+    pytester.makepyfile(
+        """
+        from pytest_print import PrettyPrinter
+
+        def test_output(pretty_printer: PrettyPrinter) -> None:
+            pretty_printer.indent(icon="🚀").indent()("indented")
+        """,
+    )
+
+    result = pytester.runpytest("-v", "--print")
+    result.assert_outcomes(passed=1)
+    assert "         🚀 indented" in result.outlines

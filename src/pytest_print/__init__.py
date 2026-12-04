@@ -134,12 +134,12 @@ class PrettyPrinter(Protocol):  # ruff: ignore[non-empty-init-module]  # preserv
         :param icon: icon to use, will use the one configured at printer creation
         """
 
-    def indent(self, *, icon: str) -> PrettyPrinter:
+    def indent(self, *, icon: str | None = None) -> PrettyPrinter:
         """
         Create an indented pretty printer.
 
-        :param icon: change the icon from the parents printer
-        :returns: a pretty printer one indentation level deeper, with the given icon
+        :param icon: change the icon from the parent printer, or keep it when unset
+        :returns: a pretty printer one indentation level deeper
         """
 
 
@@ -212,11 +212,11 @@ class _PrettyPrinter(_Printer):  # ruff: ignore[non-empty-init-module]  # pytest
     def __call__(self, msg: str, *, icon: str | None = None) -> None:
         self._print(msg, self._formatter if icon is None else replace(self._formatter, icon=icon))
 
-    def indent(self, *, icon: str) -> PrettyPrinter:
+    def indent(self, *, icon: str | None = None) -> PrettyPrinter:
         return _PrettyPrinter(
             reporter=self._reporter,
             capture_manager=self._capture_manager,
-            formatter=replace(self._formatter, icon=icon),
+            formatter=self._formatter if icon is None else replace(self._formatter, icon=icon),
             level=self._level + 1,
             start=self._start,
         )
