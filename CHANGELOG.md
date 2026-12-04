@@ -2,6 +2,18 @@
 
 <!-- towncrier release notes start -->
 
+<a name="release-1-4-4"></a>
+
+## 1.4.4 (2026-12-04)
+
+<a name="release-1-4-4-fixed"></a>
+
+### Fixed
+
+- Allow creating an indented pretty printer without specifying a new icon
+  ([#322](https://github.com/pytest-dev/pytest-print/pull/322)) by [@mk78](https://github.com/mk78) and
+  [@gaborbernat](https://github.com/gaborbernat).
+
 <a name="release-1-4-3"></a>
 
 ## 1.4.3 (2026-11-18)
