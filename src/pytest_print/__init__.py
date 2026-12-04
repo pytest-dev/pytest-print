@@ -139,7 +139,7 @@ class PrettyPrinter(Protocol):  # ruff: ignore[non-empty-init-module]  # preserv
         Create an indented pretty printer.
 
         :param icon: change the icon from the parent printer, or keep it when unset
-        :returns: a pretty printer one indentation level deeper, with the given icon
+        :returns: a pretty printer one indentation level deeper
         """
 
 
