@@ -2,6 +2,18 @@
 
 <!-- towncrier release notes start -->
 
+<a name="release-1-4-5"></a>
+
+## 1.4.5 (2026-12-08)
+
+<a name="release-1-4-5-fixed"></a>
+
+### Fixed
+
+- Show the configured timer when the elapsed time is zero instead of dropping it
+  ([#324](https://github.com/pytest-dev/pytest-print/pull/324)) by [@mk78](https://github.com/mk78) and
+  [@gaborbernat](https://github.com/gaborbernat).
+
 <a name="release-1-4-4"></a>
 
 ## 1.4.4 (2026-12-04)
