@@ -19,7 +19,7 @@ commands = [
     "{tty:--color=yes}",
     "--junitxml",
     "{work_dir}{/}junit.{env_name}.xml",
-    "{posargs:tests}"
+    "{posargs:tests}",
   ],
   [ "coverage", "combine" ],
   [ "coverage", "report" ],
