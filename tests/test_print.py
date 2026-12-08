@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from pytest_print import Formatter
+
 if TYPE_CHECKING:
     from collections.abc import Callable
 
@@ -81,3 +83,16 @@ def test_progress_no_v_but_with_print_request(example: pytest.Pytester) -> None:
     result.assert_outcomes(passed=2)
     assert "	start server from virtual env" in result.outlines
     assert "	attempt global peace" in result.outlines
+
+
+@pytest.mark.parametrize(
+    ("elapsed", "expected"),
+    [
+        pytest.param(None, "\tmessage", id="absent"),
+        pytest.param(0, "\t[0.000]message", id="int-zero"),
+        pytest.param(0.0, "\t[0.000]message", id="float-zero"),
+        pytest.param(1.5, "\t[1.500]message", id="positive"),
+    ],
+)
+def test_formatter_elapsed(elapsed: float | None, expected: str) -> None:
+    assert Formatter(timer_fmt="[{elapsed:.3f}]")("message", 0, elapsed) == expected
