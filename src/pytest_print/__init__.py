@@ -105,8 +105,8 @@ class Formatter:
         """
         indentation = " " * (len(self.indentation)) if level else self.indentation
         spacer = " " * len(self._pre) * level
-        elapsed_text = self.timer_fmt.format(elapsed=elapsed) if elapsed is not None else ""
-        return f"{indentation}{elapsed_text}{spacer}{self._pre}{msg}"
+        timer = "" if elapsed is None else self.timer_fmt.format(elapsed=elapsed)
+        return f"{indentation}{timer}{spacer}{self._pre}{msg}"
 
     @property
     def _pre(self) -> str:

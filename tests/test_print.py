@@ -85,11 +85,14 @@ def test_progress_no_v_but_with_print_request(example: pytest.Pytester) -> None:
     assert "	attempt global peace" in result.outlines
 
 
-def test_formatter_elapsed() -> None:
-    formatter = Formatter(timer_fmt="[{elapsed:.3f}]")
-
-    assert formatter("message", 0, None) == "\tmessage"
-    assert formatter("message", 0, 0) == "\t[0.000]message"
-    assert formatter("message", 0, 0.0) == "\t[0.000]message"
-    assert formatter("message", 0, 0.001) == "\t[0.001]message"
-    assert formatter("message", 0, 1.0) == "\t[1.000]message"
+@pytest.mark.parametrize(
+    ("elapsed", "expected"),
+    [
+        pytest.param(None, "\tmessage", id="absent"),
+        pytest.param(0, "\t[0.000]message", id="int-zero"),
+        pytest.param(0.0, "\t[0.000]message", id="float-zero"),
+        pytest.param(1.5, "\t[1.500]message", id="positive"),
+    ],
+)
+def test_formatter_elapsed(elapsed: float | None, expected: str) -> None:
+    assert Formatter(timer_fmt="[{elapsed:.3f}]")("message", 0, elapsed) == expected
