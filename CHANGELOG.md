@@ -2,6 +2,17 @@
 
 <!-- towncrier release notes start -->
 
+<a name="release-1-4-6"></a>
+
+## 1.4.6 (2026-12-14)
+
+<a name="release-1-4-6-packaging"></a>
+
+### Packaging
+
+- Distribution packagers can set `PYTHON_SBOM_DISABLE=1` to build wheels without installing `python-sbom`
+  ([#329](https://github.com/pytest-dev/pytest-print/pull/329)) by [@gaborbernat](https://github.com/gaborbernat).
+
 <a name="release-1-4-5"></a>
 
 ## 1.4.5 (2026-12-08)
