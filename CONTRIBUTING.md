@@ -18,6 +18,19 @@ release workflow calculates the next version from the pending fragments. `featur
 `breaking` changes select a major version; all other categories select a patch version. The maintainer can choose an
 explicit bump for exceptional cases.
 
+## Build a wheel without an SBOM
+
+Wheels include a software bill of materials (SBOM) by default. If your distribution lacks
+[python-sbom](https://pypi.org/project/python-sbom/), set `PYTHON_SBOM_DISABLE=1` to skip generation. You still need
+[python-sbom-backend](https://pypi.org/project/python-sbom-backend/) to start the build.
+
+For a [non-isolated build](https://build.pypa.io/en/stable/), install `build` and the packages in
+`[build-system].requires`. From the unpacked source distribution, run
+
+```bash
+PYTHON_SBOM_DISABLE=1 python3 -m build --wheel --no-isolation
+```
+
 ## Tests
 
 Add a test for every new feature and bug fix: a fix needs a test that fails without it. A change without a test needs a
