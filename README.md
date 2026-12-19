@@ -38,8 +38,7 @@ The following flags are registered for the pytest command:
 
 - `--print` by default the module activates print when pytest verbosity is greater than zero, this allows to bypass this
   and force print irrespective of the verbosity
-- `--print-relative-time` will print the relative time since the start of the test (display how long it takes to reach
-  prints)
+- `--print-relative-time` shows how many seconds have elapsed since the printer was created.
 
 ## API
 
