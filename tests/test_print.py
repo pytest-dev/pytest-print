@@ -85,6 +85,10 @@ def test_progress_no_v_but_with_print_request(example: pytest.Pytester) -> None:
     assert "	attempt global peace" in result.outlines
 
 
+def test_relative_time_help_uses_seconds(pytester: pytest.Pytester) -> None:
+    assert "--print-relative-time Show seconds" in " ".join(pytester.runpytest("--help").stdout.str().split())
+
+
 @pytest.mark.parametrize(
     ("elapsed", "expected"),
     [

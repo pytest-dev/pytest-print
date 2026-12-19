@@ -36,7 +36,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:  # ruff: ignore[non-empty-i
         action="store_true",
         dest="pytest_print_relative_time",
         default=False,
-        help="Time in milliseconds when the print was invoked, relative to the time the fixture was created.",
+        help="Show seconds since the printer was created.",
     )
 
 
